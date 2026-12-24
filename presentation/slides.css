@@ -1,0 +1,319 @@
+@font-face {
+  font-family: Onest;
+  src: url("./fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Onest;
+  src: url("./fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #151817;
+  --paper: #f1f2eb;
+  --mint: #46d19b;
+}
+body {
+  background: #080a09;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: Onest, sans-serif;
+}
+main {
+  width: min(100vw, 177.7777778dvh);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+}
+section {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  font-size: 1.9cqw;
+  line-height: 1.23;
+  letter-spacing: -.035em;
+}
+.dark { background: var(--ink); color: var(--paper); }
+.dark em { color: var(--mint); font-style: normal; }
+h2, .slogan {
+  font-size: 5.2cqw;
+  font-weight: 630;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+h3, figcaption { font-size: 1.7cqw; font-weight: 650; }
+ul, ol { list-style: none; }
+img { display: block; }
+section > *, nav { position: absolute; }
+nav {
+  bottom: 1.6cqw;
+  right: 3.4cqw;
+  display: flex;
+  gap: .55cqw;
+  align-items: center;
+  font-size: 1.32cqw;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.dark:not([hidden]) ~ nav { color: var(--paper); }
+nav span { margin-right: .9cqw; }
+button {
+  background: none;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  font: 500 2.45cqw/1 Onest, sans-serif;
+  width: 3.25cqw;
+  height: 3cqw;
+}
+button:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button:enabled:hover { transform: scale(1.15); }
+}
+:focus-visible { outline: .15cqw solid currentColor; }
+.line { display: block; overflow: clip; overflow-clip-margin: .08em; }
+.line > span { display: block; }
+.starting .cover { visibility: hidden; }
+.counting { color: transparent !important; position: relative; }
+.counting::after {
+  content: attr(data-value);
+  color: var(--counter-color);
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.scenario .counting::after { left: auto; }
+.frame { overflow: hidden; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.wipe {
+  position: absolute;
+  inset: 0 -12%;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--mint);
+  border-inline: 5cqw solid var(--ink);
+}
+.wipe.reverse { background: var(--ink); border-color: var(--mint); }
+
+/* Фирменная звезда взята из прозрачного поля оригинального логотипа. */
+.orbit {
+  width: 44cqw;
+  height: 44cqw;
+  right: .6cqw;
+  top: 4cqw;
+  transform: rotate(12deg);
+}
+.orbit i {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 63.5% 36.5%, 100% 50%, 63.5% 63.5%, 50% 100%, 36.5% 63.5%, 0 50%, 36.5% 36.5%);
+  background: url("./Логотип под черный фон.png") 33.582% 27.86% / 1960% auto no-repeat;
+}
+.ring {
+  position: absolute;
+  inset: 37% -26%;
+  border-radius: 50%;
+  border: .13cqw solid var(--mint);
+  transform: rotate(-48deg);
+}
+.ring + .ring { inset: 41% -26%; transform: rotate(-41deg); }
+.cover h1 { width: 46cqw; height: 13.4cqw; left: 5cqw; top: 7.3cqw; }
+.brand { width: 144%; margin: -11% 0 0 -21.8%; }
+.slogan { left: 5cqw; top: 24cqw; font-size: 5.35cqw; }
+.subtitle { top: 37.6cqw; left: 5.2cqw; font-size: 2.15cqw; }
+.author { bottom: 2.5cqw; left: 5.2cqw; color: #c4c9c4; font-size: 1.65cqw; }
+
+.rule { position: absolute; inset: 0 0 auto; height: 1px; background: #15181777; }
+
+.demo h2 { left: 4%; top: 4.2cqw; font-size: 3.85cqw; }
+.demo p { top: 15.1cqw; left: 4.1%; width: 30%; font-size: 1.8cqw; line-height: 1.33; text-wrap: balance; }
+.demo figure { width: 63.5%; top: 7.7cqw; right: 0; }
+.demo .frame { aspect-ratio: 5 / 3; outline: 1px solid #ffffff38; }
+.demo .track { display: flex; height: 100%; }
+.demo .track img { flex: 0 0 100%; object-fit: contain; }
+.demo figcaption { overflow: hidden; height: 1.9cqw; margin-top: 1.1cqw; color: #c4c9c4; font-weight: 450; font-size: 1.5cqw; }
+.demo figcaption span { display: block; height: 100%; }
+.demo .steps { left: 4.1%; top: 28.1cqw; font-size: 1.96cqw; line-height: 1.7; }
+.demo ol { padding-left: 1.45cqw; border-left: 1px solid #ffffff38; }
+.demo li { color: #bec4c0; }
+.demo li:first-child { color: var(--mint); }
+.marker {
+  position: absolute;
+  height: 25%;
+  width: .32cqw;
+  left: -.1cqw;
+  background: var(--mint);
+}
+.demo svg {
+  width: 1.87cqw;
+  margin-right: .8cqw;
+  stroke: var(--mint);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 1;
+}
+.demo a {
+  left: 4.1%;
+  bottom: 5.3cqw;
+  font-size: 1.88cqw;
+  font-weight: 580;
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: .14cqw solid;
+  padding-bottom: .24cqw;
+}
+
+.audience h2 { top: 3.1cqw; left: 4.5cqw; font-size: 4.62cqw; }
+.audience .frame { width: 47%; right: 0; }
+.clients-photo { top: 0; height: 22.8cqw; }
+.clients-photo img { object-position: 50% 28%; }
+.dilemma { top: 22.8cqw; height: 18.7cqw; }
+.dilemma img { object-position: 50% 45%; }
+.clients { top: 14.8cqw; left: 4.7cqw; line-height: 1.55; }
+.clients li::before { content: "—"; margin-right: .9cqw; color: #098a5b; }
+.problem { left: 4.7%; top: 26.4cqw; width: 44%; }
+.problem h3 { color: #087651; margin-bottom: .85cqw; font-size: 1.92cqw; }
+.problem li { position: relative; padding: .8cqw 0; font-size: 1.78cqw; }
+.observation {
+  inset: 41.5cqw 0 0;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 0 4cqw 1cqw 4.6cqw;
+  background: var(--mint);
+  font-size: 1.45cqw;
+  line-height: 1.28;
+}
+.observation p { font-size: 1.56cqw; }
+.observation strong {
+  display: block;
+  font-size: 4.12cqw;
+  font-weight: 640;
+  line-height: 1.15;
+  letter-spacing: -.075em;
+  margin-bottom: .45cqw;
+}
+
+.services h2 { top: 4cqw; left: 4%; font-size: 4.58cqw; }
+.services > p { left: 4.2%; top: 21cqw; width: 38%; font-size: 2cqw; }
+.services .orbit { left: 16%; top: 30.1cqw; width: 13cqw; height: 13cqw; }
+.services .ring { inset: 30% -87%; transform: rotate(-24deg); }
+.services .ring + .ring { inset: 34% -87%; transform: rotate(-16deg); }
+.services dl { right: 4%; top: 4.6cqw; width: 47%; counter-reset: service; }
+.services dl div { position: relative; padding: 1.05cqw 0 1.32cqw; counter-increment: service; }
+.services .rule { background: #f1f2eb66; }
+.services dt { position: relative; padding-left: 5.2cqw; font-weight: 620; font-size: 2.36cqw; margin-bottom: .4cqw; }
+.services dt::before {
+  content: counter(service, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font-weight: 520;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.services dd { margin-left: 5.2cqw; color: #d3d8d4; font-size: 1.68cqw; text-wrap: balance; }
+.services .benefits {
+  inset: auto 0 0;
+  background: var(--mint);
+  color: var(--ink);
+  padding: 2.15cqw 19cqw 2.15cqw 4.2cqw;
+  font-size: 1.9cqw;
+  font-weight: 540;
+  text-wrap: balance;
+}
+.services:not([hidden]) ~ nav { color: var(--ink); }
+
+.promotion figure { width: 56%; right: 0; top: 4.3cqw; }
+.promotion .frame { aspect-ratio: 4 / 3; }
+.promotion figcaption { font-size: 1.35cqw; margin-top: .9cqw; font-weight: 450; }
+.promotion h2 { top: 4.4cqw; left: 4%; font-size: 5.05cqw; }
+.promotion ul { left: 4.15%; top: 24cqw; width: 37%; font-size: 1.91cqw; }
+.promotion li { position: relative; padding: 1.21cqw 0; }
+
+.finance h2 { left: 4%; top: 3.3cqw; font-size: 4.55cqw; }
+.threshold { left: 4.3%; top: 11cqw; font-size: 2.25cqw; line-height: 1.1; }
+.threshold strong {
+  display: block;
+  margin-left: -.8cqw;
+  font-size: 18cqw;
+  letter-spacing: -.095em;
+  font-weight: 680;
+  line-height: .95;
+  color: var(--mint);
+}
+.finance figure { top: 11.6cqw; left: 34%; right: 4%; }
+.finance figcaption { font-size: 2.07cqw; margin-bottom: .85cqw; }
+.scenario {
+  display: grid;
+  grid-template-columns: 29% 51% 20%;
+  height: 6.75cqw;
+  align-items: center;
+  font-size: 1.6cqw;
+  line-height: 1.16;
+}
+.scenario p { color: #c2c7c3; }
+.scenario b { color: var(--paper); font-weight: 560; }
+.scenario strong { text-align: right; font-size: 1.87cqw; font-weight: 600; }
+.base strong, .base b { color: var(--mint); }
+.plot { height: 100%; display: flex; position: relative; align-items: center; }
+.plot::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  left: 36%;
+  border-left: 1px solid #dfe1dc;
+}
+.plot i { height: 2.4cqw; background: var(--paper); position: absolute; left: 36%; }
+.scenario:first-of-type i { right: 64%; left: auto; background: #989f99; }
+.base i { background: var(--mint); }
+.finance dl {
+  top: 37.5cqw;
+  left: 4.3%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.5cqw;
+  border-top: 1px solid #ffffff56;
+}
+.finance dt { font-size: 1.45cqw; max-width: 17cqw; color: #c2c7c3; min-height: 3.7cqw; }
+.finance dd { font-weight: 570; font-size: 2.15cqw; }
+.payback { left: 4.3%; top: 47.8cqw; font-size: 1.7cqw; }
+.note { left: 4.3%; top: 51.5cqw; color: #c2c7c3; font-size: 1.38cqw; }
+
+.team .frame { width: 47%; height: 100%; }
+.team img { object-position: 29% center; }
+.team h2 { left: 50.5%; top: 4.4cqw; font-size: 4.12cqw; }
+.team h3 { left: 50.7%; top: 17cqw; color: #087651; }
+.team dl { left: 50.7%; top: 20.3cqw; right: 3.5%; }
+.team dl div {
+  position: relative;
+  padding: 1.15cqw 0;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  font-size: 1.65cqw;
+}
+.team .rule { background: #15181750; }
+.team dt { font-weight: 630; }
+.team p { top: 43.4cqw; left: 50.7%; font-size: 1.84cqw; }
+
+.closing .brand { top: 6.7cqw; left: 6.1%; width: 25%; margin: -5.3cqw 0 0 -5.3cqw; }
+.closing h2 { top: 14.5cqw; left: 4.6%; font-size: 4.95cqw; }
+.closing h2 em { color: #087651; font-style: normal; }
+.closing div { width: 40%; top: 34cqw; }
+.closing .now { left: 4.85%; }
+.closing .next { left: 51%; width: 43%; }
+.closing h3 { margin-bottom: .65cqw; }
+.closing div p { font-size: 1.8cqw; }
+.band { inset: auto 0 0; height: 7cqw; background: var(--mint); }
+.thanks { left: 4.8%; bottom: 2.1cqw; font-size: 2.2cqw; font-weight: 600; }
+

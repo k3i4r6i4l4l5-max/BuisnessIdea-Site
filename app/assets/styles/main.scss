@@ -1,0 +1,160 @@
+@use "@fontsource-variable/onest";
+@use "@fontsource-variable/inter";
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--regular) var(--text-base-size)/var(--reading) var(--body);
+  overflow-wrap: anywhere;
+  letter-spacing: var(--tracking-copy);
+}
+.site :where(h1, h2, h3),
+.spec :where(h1, h2, h3) {
+  font-family: var(--title);
+  font-weight: var(--medium);
+  letter-spacing: -0.042em;
+  line-height: 1.06;
+}
+.site :where(h1) {
+  font-size: clamp(40px, 6.6vw, 112px);
+}
+.site :where(h2) {
+  font-size: var(--display);
+}
+.site :where(h3) {
+  font-size: clamp(26px, 2.4vw, 40px);
+}
+.site em {
+  color: var(--primary);
+  font-style: normal;
+}
+.site :where(p) {
+  color: var(--secondary);
+  max-width: 64ch;
+  white-space: pre-line;
+}
+.site :where(svg) {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+.row,
+.between,
+.line,
+.action-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.between,
+.line {
+  justify-content: space-between;
+}
+.row {
+  margin-block: 20px;
+}
+.row > * {
+  min-width: 0;
+}
+.action-link {
+  display: inline-flex;
+  font-size: var(--field-size);
+  font-weight: var(--medium);
+  gap: 8px;
+  min-height: 44px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  width: 4em;
+  max-width: 100%;
+  font-size: 34px;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  margin: 16px 0;
+}
+.site dt,
+.site dd,
+.line {
+  padding-block: 14px;
+  border-bottom: var(--rule);
+  white-space: pre-line;
+}
+.site dt {
+  color: var(--secondary);
+  padding-right: 10px;
+}
+.site summary {
+  font-weight: var(--medium);
+  padding-block: 12px;
+}
+.site summary::marker {
+  color: var(--primary);
+}
+.site form:not(.builder):not(.brief-form),
+.form-panel {
+  max-width: 720px;
+  padding: clamp(16px, 2vw, 32px);
+  border: var(--rule);
+  background: var(--surface);
+  border-radius: 14px;
+}
+.site form:not(.builder):not(.brief-form) p,
+.form-panel p {
+  margin-block: 12px 24px;
+  font-size: var(--label);
+}
+.site form:not(.builder):not(.brief-form) .row {
+  margin-bottom: 0;
+}
+/* Allow translated copy and larger user font settings to wrap. */
+:root:lang(el) {
+  --title: var(--body);
+}
+:root:is(
+  :lang(ar),
+  :lang(fa),
+  :lang(he),
+  :lang(hi),
+  :lang(zh),
+  :lang(ko),
+  :lang(ja)
+) {
+  --title: var(--fallback);
+  --body: var(--fallback);
+  --tracking-copy: normal;
+  --tracking-panel: normal;
+  --tracking-control: normal;
+  --tracking-display: normal;
+  --tracking-heading: normal;
+}
+.site
+  :is(h1, h2, h3, b, em):is(
+    :lang(ar),
+    :lang(fa),
+    :lang(he),
+    :lang(hi),
+    :lang(zh),
+    :lang(ko),
+    :lang(ja)
+  ) {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.site :is(input, textarea) {
+  text-align: start;
+}
+.site :is(h1, h2, h3):not(:lang(ru)) {
+  text-wrap: balance;
+}
+
+
