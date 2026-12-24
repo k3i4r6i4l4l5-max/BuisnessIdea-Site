@@ -136,11 +136,39 @@ button:disabled { opacity: .3; cursor: default; }
 
 .demo h2 { left: 4%; top: 4.2cqw; font-size: 3.85cqw; }
 .demo p { top: 15.1cqw; left: 4.1%; width: 30%; font-size: 1.8cqw; line-height: 1.33; text-wrap: balance; }
-.demo figure { width: 63.5%; top: 7.7cqw; right: 0; }
-.demo .frame { aspect-ratio: 5 / 3; outline: 1px solid #ffffff38; }
-.demo .track { display: flex; height: 100%; }
-.demo .track img { flex: 0 0 100%; object-fit: contain; }
-.demo figcaption { overflow: hidden; height: 1.9cqw; margin-top: 1.1cqw; color: #c4c9c4; font-weight: 450; font-size: 1.5cqw; }
+.demo figure { inset: 0 0 0 35.4%; }
+.demo .frame {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  perspective: 1600px;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 14%, black 81%, transparent 98%);
+}
+.demo .track {
+  position: relative;
+  width: 95%;
+  aspect-ratio: 5 / 3;
+  transform-style: preserve-3d;
+}
+.demo .track img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  outline: 1px solid #ffffff38;
+  background: var(--ink);
+  backface-visibility: hidden;
+}
+.demo .track img + img { opacity: 0; }
+.demo figcaption {
+  position: absolute;
+  left: 2.5%;
+  bottom: 2.25cqw;
+  overflow: hidden;
+  height: 1.9cqw;
+  font-weight: 450;
+  font-size: 1.5cqw;
+}
 .demo figcaption span { display: block; height: 100%; }
 .demo .steps { left: 4.1%; top: 28.1cqw; font-size: 1.96cqw; line-height: 1.7; }
 .demo ol { padding-left: 1.45cqw; border-left: 1px solid #ffffff38; }
@@ -160,16 +188,6 @@ button:disabled { opacity: .3; cursor: default; }
   stroke-width: 1.5;
   fill: none;
   stroke-dasharray: 1;
-}
-.demo a {
-  left: 4.1%;
-  bottom: 5.3cqw;
-  font-size: 1.88cqw;
-  font-weight: 580;
-  color: var(--mint);
-  text-decoration: none;
-  border-bottom: .14cqw solid;
-  padding-bottom: .24cqw;
 }
 
 .audience h2 { top: 3.1cqw; left: 4.5cqw; font-size: 4.62cqw; }

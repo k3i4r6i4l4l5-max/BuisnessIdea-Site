@@ -9,12 +9,10 @@ let visible = 0
 let entrance
 let transition
 
-if (location.protocol === 'file:') {
-  document.querySelector('.demo a').href = 'http://localhost:3000/'
-}
-
 const caption = document.querySelector('.demo figcaption')
-for (const screen of document.querySelectorAll('.demo img')) {
+const demoScreens = [...document.querySelectorAll('.demo img')]
+// Повтор подписи в конце ленты позволяет замкнуть цикл без обратной прокрутки.
+for (const screen of [...demoScreens, demoScreens[0]]) {
   const label = document.createElement('span')
   label.textContent = screen.alt
   caption.append(label)
@@ -83,34 +81,49 @@ function cover(tl) {
   })
 }
 
+function coverflowPosition(offset) {
+  const distance = Math.abs(offset)
+  return {
+    yPercent: 93 * offset,
+    z: -240 * distance,
+    rotationX: 26 * offset,
+    rotation: 4.5 * offset,
+    scale: 1 - .16 * distance,
+    opacity: distance === 0 ? 1 : distance === 1 ? .68 : 0
+  }
+}
+
 function demo(tl, slide) {
-  tl.fromTo('.frame', { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: openFrame, duration: .78 }, 0)
-    .from('.track', { xPercent: 9, duration: .86 }, 0)
+  tl.fromTo('.frame', { clipPath: fromBottom }, { clipPath: openFrame, duration: .78 }, 0)
+    .from('.track', { yPercent: 9, duration: .86 }, 0)
     .from('h2, p', { xPercent: -6, opacity: 0, stagger: .13 }, .07)
     .from('li', { xPercent: -12, opacity: 0, stagger: .125, duration: .35 }, .31)
     .fromTo('path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: .125, duration: .26 }, .45)
     .from('.marker', { scaleY: 0, transformOrigin: 'top' }, .38)
-    .from('figcaption, a', { yPercent: 32, opacity: 0, stagger: .1 }, .75)
+    .from('figcaption', { yPercent: 32, opacity: 0, stagger: .1 }, .75)
 
-  const images = [...slide.querySelectorAll('.track img')]
+  const middle = Math.floor(demoScreens.length / 2)
+  const offset = (i, active) => (i - active + middle + demoScreens.length) % demoScreens.length - middle
+  demoScreens.forEach((image, i) => gsap.set(image, coverflowPosition(offset(i, 0))))
   const steps = slide.querySelectorAll('li')
   const activeColor = getComputedStyle(slide).getPropertyValue('--mint').trim()
   const duration = .7
-  const hold = 3.45
+  const hold = 2.2
   const loop = gsap.timeline({ repeat: -1, defaults: { duration, ease: 'power3.inOut' } })
-  images.forEach((screen, index) => {
-    const nextIndex = (index + 1) % images.length
+  demoScreens.forEach((screen, index) => {
+    const nextIndex = (index + 1) % demoScreens.length
     const start = index * (hold + duration) + hold
     const step = Number(screen.dataset.step)
-    const nextStep = Number(images[nextIndex].dataset.step)
+    const nextStep = Number(demoScreens[nextIndex].dataset.step)
 
-    // На последнем переходе ставим главный экран справа от заказа.
-    if (!nextIndex) {
-      loop.set(images[0], { xPercent: 100 * images.length }, start)
-        .set(caption.firstElementChild, { yPercent: 100 * images.length }, start)
-    }
-    loop.to('.track', { xPercent: -100 * (index + 1) }, start)
-      .to('figcaption span', { yPercent: '-=100' }, start)
+    // Возвращаем дальний экран вниз, пока он скрыт за пределами кадра.
+    demoScreens.forEach((image, i) => {
+      const position = offset(i, nextIndex)
+      const target = coverflowPosition(position)
+      if (position === middle) loop.set(image, target, start)
+      else loop.to(image, target, start)
+    })
+    loop.to('figcaption span', { yPercent: -100 * (index + 1) }, start)
     if (step === nextStep) return
     loop.to('.marker', { yPercent: 100 * nextStep }, start)
       .to(steps[step], { color: '#bec4c0', duration: .38 }, start)
